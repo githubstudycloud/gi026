@@ -15,6 +15,7 @@ enterprise-framework/
 ├── enterprise-cache        # 缓存层：Caffeine L1 + Redis L2 多级缓存
 ├── enterprise-message      # 消息层：Kafka 生产消费、事件总线
 ├── enterprise-monitor      # 监控层：Actuator、Prometheus、OTel Tracing
+├── enterprise-relay        # 第三方服务中转：单出口网关 + 内网 SDK
 └── enterprise-sample       # 示例应用：完整 User CRUD + 认证
 ```
 

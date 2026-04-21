@@ -1,0 +1,25 @@
+server:
+  port: 8090
+
+spring:
+  application:
+    name: relay-demo
+
+enterprise:
+  relay:
+    client:
+      enabled: true
+      # 可配置多个 relay-server 做故障切换
+      endpoints:
+        - http://relay-server-host:18080
+      client-id: internal-app-a
+      # 生产请通过环境变量注入：RELAY_SECRET
+      secret: ${RELAY_SECRET:CHANGE-ME-secret-for-app-a-please-rotate}
+      connect-timeout-ms: 3000
+      read-timeout-ms: 15000
+      max-retry: 2
+      retry-backoff-ms: 500
+
+logging:
+  level:
+    com.enterprise.relay: INFO

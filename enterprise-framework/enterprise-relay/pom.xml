@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>com.enterprise</groupId>
+        <artifactId>enterprise-framework</artifactId>
+        <version>1.0.0-SNAPSHOT</version>
+        <relativePath>../../pom.xml</relativePath>
+    </parent>
+
+    <artifactId>enterprise-relay</artifactId>
+    <packaging>pom</packaging>
+    <name>Enterprise Relay (Parent)</name>
+    <description>第三方服务中转网关：单出口代理 + 内网透明调用 SDK</description>
+
+    <modules>
+        <module>enterprise-relay-common</module>
+        <module>enterprise-relay-server</module>
+        <module>enterprise-relay-client</module>
+        <module>relay-demo</module>
+    </modules>
+</project>

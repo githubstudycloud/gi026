@@ -1,0 +1,59 @@
+server:
+  port: 18080
+  # Relay Server 建议仅监听内网网卡
+  address: 0.0.0.0
+  tomcat:
+    max-http-form-post-size: 10MB
+
+spring:
+  application:
+    name: relay-server
+  codec:
+    max-in-memory-size: 10MB
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health, info, metrics, prometheus
+  endpoint:
+    health:
+      show-details: when-authorized
+
+enterprise:
+  relay:
+    server:
+      enabled: true
+      default-timeout-ms: 10000
+      max-body-bytes: 10485760
+      global-qps: 500
+      per-client-qps: 100
+      # 已授权的客户端及其密钥。生产环境请用配置中心或 KMS 下发，不要硬编码。
+      clients:
+        internal-app-a: "CHANGE-ME-secret-for-app-a-please-rotate"
+        internal-app-b: "CHANGE-ME-secret-for-app-b-please-rotate"
+      # 目标路由：用逻辑名避免 SSRF。
+      targets:
+        openai:
+          base-url: https://api.openai.com
+          allowed-clients:
+            - internal-app-a
+          qps: 20
+          timeout-ms: 30000
+          injected-headers:
+            Authorization: "Bearer ${OPENAI_API_KEY:replace-me}"
+        wechat-pay:
+          base-url: https://api.mch.weixin.qq.com
+          allowed-clients:
+            - internal-app-a
+            - internal-app-b
+          qps: 50
+        httpbin:
+          base-url: https://httpbin.org
+          qps: 10
+
+logging:
+  level:
+    com.enterprise.relay: INFO
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg%n"

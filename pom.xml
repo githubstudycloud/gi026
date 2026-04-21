@@ -19,6 +19,7 @@
         <module>enterprise-framework/enterprise-cache</module>
         <module>enterprise-framework/enterprise-message</module>
         <module>enterprise-framework/enterprise-monitor</module>
+        <module>enterprise-framework/enterprise-relay</module>
         <module>enterprise-framework/enterprise-sample</module>
     </modules>
 
@@ -96,6 +97,21 @@
             <dependency>
                 <groupId>com.enterprise</groupId>
                 <artifactId>enterprise-monitor</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.enterprise</groupId>
+                <artifactId>enterprise-relay-common</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.enterprise</groupId>
+                <artifactId>enterprise-relay-client</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.enterprise</groupId>
+                <artifactId>enterprise-relay-server</artifactId>
                 <version>${project.version}</version>
             </dependency>
 
