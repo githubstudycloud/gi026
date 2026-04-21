@@ -1,0 +1,6 @@
+org.springframework.boot.autoconfigure.EnableAutoConfiguration=\
+  com.enterprise.security.config.SecurityAutoConfiguration,\
+  com.enterprise.web.config.WebAutoConfiguration,\
+  com.enterprise.cache.config.CacheAutoConfiguration,\
+  com.enterprise.data.config.DataAutoConfiguration,\
+  com.enterprise.monitor.config.MonitorAutoConfiguration
